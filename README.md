@@ -40,3 +40,16 @@ The runner verifies input hashes, pins itself and child processes to one logical
 Each solver column reports time per solve. Ford–Fulkerson DFS, Edmonds–Karp BFS, and Goldberg–Tarjan FIFO use microseconds (µs). FOCS 2025 uses milliseconds (ms). Multiply its value by 1,000 to compare all four in microseconds. A smaller time in the same unit means a faster solve.
 
 For each solver, the runner takes the median of five measurements on each graph, then the median of those five graph medians. The [raw measurements](results/samples.csv) record every solver in microseconds per solve under `us_per_solve`. See the [machine and compiler](results/environment.txt) for the measurement environment.
+
+## Explore the timings in Jupyter
+
+Open [the interactive runtime comparison](runtime-comparison.ipynb) in JupyterLab. From the repository root, run:
+
+```bash
+python3 -m venv .build/notebook-env
+source .build/notebook-env/bin/activate
+python -m pip install jupyterlab ipywidgets
+jupyter lab runtime-comparison.ipynb
+```
+
+Choose **Run → Run All Cells**, then use **Statistic** to select the mean, median, or sample standard deviation across five graph medians per row. **Summary units** matches the CSV headers. **All in µs** puts the solvers on one scale. The notebook reads the committed samples directly. GitHub shows a static preview.
