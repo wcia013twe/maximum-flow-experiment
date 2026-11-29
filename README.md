@@ -53,3 +53,15 @@ jupyter lab runtime-comparison.ipynb
 ```
 
 Choose **Run → Run All Cells**, then use **Statistic** to select the mean, median, or sample standard deviation across five graph medians per row. The chart shows Washington RLG and RMF side by side on a shared logarithmic runtime axis in microseconds. Hover over a point for its value or click a solver in the legend to hide or show it in both panels. The statistic selector updates both panels and the table. In the table, **Summary units** matches the CSV headers. **All in µs** puts the solvers on one scale. The notebook reads the committed samples directly. GitHub shows a static preview.
+
+## FOCS 2022 prototype feasibility check
+
+The notebook includes a separate check of a third-party partial implementation of Chen et al. We ran the upstream solver on each saved graph once with a 60-second limit, using Python 3.12.16 and NumPy 2.1.3. The [per-file results](results/chen-prototype.csv) record a runtime only when the returned flow passed the optimum, capacity, and conservation checks. Timing includes the prototype’s binary search and excludes imports, parsing, and validation.
+
+To reproduce on Linux, use a Python 3.12 environment with NumPy 2.1.3 and run from the repository root:
+
+```bash
+git clone https://github.com/adbo-ITU/maximum-flow-and-minimum-cost-flow-in-almost-linear-time.git .build/chen2022
+git -C .build/chen2022 checkout --detach 2b136aaa86ece3f5b8ca05964948f25f6027bb03
+python check_chen_prototype.py
+```

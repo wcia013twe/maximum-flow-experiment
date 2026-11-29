@@ -1,0 +1,31 @@
+file,reference_flow,status,returned_flow,verified_seconds,detail
+graphs/rlg_n12_s1.max,779,verified,779,17.170401,
+graphs/rlg_n12_s2.max,733,verified,733,21.717480,
+graphs/rlg_n12_s3.max,640,verified,640,19.270021,
+graphs/rlg_n12_s4.max,880,verified,880,17.583953,
+graphs/rlg_n12_s5.max,552,verified,552,20.221605,
+graphs/rlg_n20_s1.max,412,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n20_s2.max,332,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n20_s3.max,250,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n20_s4.max,394,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n20_s5.max,337,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n32_s1.max,440,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n32_s2.max,476,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n32_s3.max,498,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n32_s4.max,682,timeout,,,TimeoutError: 60-second solve limit
+graphs/rlg_n32_s5.max,463,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n12_s1.max,111,incorrect,111,,Returned flow failed the feasibility or optimum check
+graphs/rmf_n12_s2.max,228,incorrect,228,,Returned flow failed the feasibility or optimum check
+graphs/rmf_n12_s3.max,144,incorrect,144,,Returned flow failed the feasibility or optimum check
+graphs/rmf_n12_s4.max,113,incorrect,113,,Returned flow failed the feasibility or optimum check
+graphs/rmf_n12_s5.max,176,incorrect,176,,Returned flow failed the feasibility or optimum check
+graphs/rmf_n20_s1.max,111,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n20_s2.max,198,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n20_s3.max,144,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n20_s4.max,67,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n20_s5.max,163,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n32_s1.max,111,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n32_s2.max,82,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n32_s3.max,144,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n32_s4.max,67,timeout,,,TimeoutError: 60-second solve limit
+graphs/rmf_n32_s5.max,163,timeout,,,TimeoutError: 60-second solve limit
