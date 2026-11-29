@@ -33,4 +33,10 @@ The driver implements DFS Ford–Fulkerson, BFS Edmonds–Karp, and FIFO Goldber
 
 The runner verifies input hashes, pins itself and child processes to one logical CPU, and shuffles the order of the 600 timing batches with seed 42. Each batch starts a fresh process. The C++ steady clock measures wall time from construction of solver state through return of the max-flow value, including preprocessing and cleanup. Parsing, process startup and verification are outside the timer. Each classical measurement averages 1,000 complete solves on fresh state over the same parsed input. Each FOCS 2025 measurement times one solve. This amortizes timer overhead for microsecond solves and gives the classical batches repeated exposure to the same input. Every solve is checked against the manifest. A flow mismatch or a 60-second batch timeout stops the run.
 
-[Summary by size](results/summary.csv) gives microseconds per solve. Each cell is the median across five graphs of their five per-graph medians. See [all timing samples](results/samples.csv) and the [machine and compiler](results/environment.txt). Results apply to these implementations, machine and small graph families.
+## Reading summary.csv
+
+[Runtime summary by graph size](results/summary.csv) has one row per graph family and vertex count. `family` identifies Washington RLG (`rlg`) or RMF (`rmf`). `vertices` and `arcs` count nodes and directed edges in each graph. `graphs` counts the five distinct seeded inputs in that row.
+
+Each solver column reports time per solve. Ford–Fulkerson DFS, Edmonds–Karp BFS, and Goldberg–Tarjan FIFO use microseconds (µs). FOCS 2025 uses milliseconds (ms). Multiply its value by 1,000 to compare all four in microseconds. A smaller time in the same unit means a faster solve.
+
+For each solver, the runner takes the median of five measurements on each graph, then the median of those five graph medians. The [raw measurements](results/samples.csv) record every solver in microseconds per solve under `us_per_solve`. See the [machine and compiler](results/environment.txt) for the measurement environment.
