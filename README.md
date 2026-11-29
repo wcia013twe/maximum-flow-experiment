@@ -48,8 +48,8 @@ Open [the interactive runtime comparison](runtime-comparison.ipynb) in JupyterLa
 ```bash
 python3 -m venv .build/notebook-env
 source .build/notebook-env/bin/activate
-python -m pip install jupyterlab ipywidgets
+python -m pip install jupyterlab ipywidgets 'plotly>=6,<7' anywidget
 jupyter lab runtime-comparison.ipynb
 ```
 
-Choose **Run → Run All Cells**, then use **Statistic** to select the mean, median, or sample standard deviation across five graph medians per row. **Summary units** matches the CSV headers. **All in µs** puts the solvers on one scale. The notebook reads the committed samples directly. GitHub shows a static preview.
+Choose **Run → Run All Cells**, then use **Statistic** to select the mean, median, or sample standard deviation across five graph medians per row. The chart shows Washington RLG and RMF side by side on a shared logarithmic runtime axis in microseconds. Hover over a point for its value or click a solver in the legend to hide or show it in both panels. The statistic selector updates both panels and the table. In the table, **Summary units** matches the CSV headers. **All in µs** puts the solvers on one scale. The notebook reads the committed samples directly. GitHub shows a static preview.
