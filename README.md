@@ -20,6 +20,17 @@ python3 manifest.py | diff - manifest.csv
 
 To regenerate the files, run `bash generate.sh`. It downloads and checksum-verifies the official sources on the first run, then uses GCC, make, unzip, curl, sha256sum and Python 3. The source cache lives in `.build/`. If your network blocks curl, download the [Washington source](https://coral.ise.lehigh.edu/wp-content/uploads/washington.c) and [RMF archive](https://coral.ise.lehigh.edu/flow-challenge-2-0/files/2026/09/genrmfDimacs.zip) into that directory as `washington.c` and `genrmf.zip`, then rerun. The build adds an explicit success return to the legacy Washington main function. Compare regenerated files against the committed version with `git diff --exit-code -- graphs manifest.csv`.
 
-## Collect runtime measurements
+## Run the comparison
 
-Run each solver on every saved file on the same machine. Preserve arc order, start each repetition with fresh state, exclude file parsing, and include solver-specific preprocessing. Check every flow value against the manifest. Record file, solver, repetition, elapsed time, and flow value. For each family and size, report the median of the five per-file median times, plus the number of timeouts. The manifest values were computed with a reference BFS augmenting-path solver and checked against the resulting cut capacity.
+From the repository root on Linux or WSL with Git, Python 3.8+, and a C++23-capable GNU compiler:
+
+```bash
+bash build-bench.sh
+python3 benchmark.py
+```
+
+The driver implements DFS Ford–Fulkerson, BFS Edmonds–Karp, and FIFO Goldberg–Tarjan push–relabel with a current-arc cursor. The first two use the same residual graph and augmentation routine. FIFO uses the same residual graph without gap or global relabel heuristics. The fourth column links directly to the [authors’ C++ implementation](https://github.com/TaWeiTu/combinatorial-max-flow/tree/962fb06ef50353bf64fdfea390da231c03200bd6) and calls its public `MaximumFlow` entry point. The authors describe this release as an earlier version with tuned parameters. The build uses GCC with `-O2 -DNDEBUG` throughout.
+
+The runner verifies input hashes, pins itself and child processes to one logical CPU, and shuffles the order of the 600 timing batches with seed 42. Each batch starts a fresh process. The C++ steady clock measures wall time from construction of solver state through return of the max-flow value, including preprocessing and cleanup. Parsing, process startup and verification are outside the timer. Each classical measurement averages 1,000 complete solves on fresh state over the same parsed input. Each FOCS 2025 measurement times one solve. This amortizes timer overhead for microsecond solves and gives the classical batches repeated exposure to the same input. Every solve is checked against the manifest. A flow mismatch or a 60-second batch timeout stops the run.
+
+[Summary by size](results/summary.csv) gives microseconds per solve. Each cell is the median across five graphs of their five per-graph medians. See [all timing samples](results/samples.csv) and the [machine and compiler](results/environment.txt). Results apply to these implementations, machine and small graph families.

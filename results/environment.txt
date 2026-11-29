@@ -1,0 +1,4 @@
+AMD Ryzen 5 5600X 6-Core Processor
+Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
+Logical CPU 0
